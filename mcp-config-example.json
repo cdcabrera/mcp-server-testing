@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cabrera-mcp": {
+      "command": "npx",
+      "args": ["-y", "@cdcabrera/mcp-server@latest"],
+      "description": "Persistence, Git, and other essential tools for everyday project management, writing, and coding."
+    }
+  }
+}

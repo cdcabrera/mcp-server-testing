@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "cabrera-mcp-local": {
+      "command": "podman",
+      "env": {
+        "PODMAN_USERNS": "keep-id"
+      },
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v", "/path/to/your/project:/data:z",
+        "-e", "ALLOW_WRITE=true",
+        "-e", "ENABLE_NODE=true",
+        "-e", "MCP_MAX_BUFFER=52428800",
+        "--security-opt=no-new-privileges",
+        "--cap-drop=ALL",
+        "localhost/cabrera-mcp:latest",
+        "--log-stderr"
+      ],
+      "description": "Persistence, Git, and other essential tools for everyday project management, writing, and coding."
+    },
+    "cabrera-mcp-ghcr": {
+      "command": "podman",
+      "env": {
+        "PODMAN_USERNS": "keep-id"
+      },
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v", "/path/to/your/project:/data:z",
+        "-e", "ALLOW_WRITE=true",
+        "-e", "ENABLE_NODE=true",
+        "-e", "MCP_MAX_BUFFER=52428800",
+        "--security-opt=no-new-privileges",
+        "--cap-drop=ALL",
+        "ghcr.io/cdcabrera/cabrera-mcp:latest",
+        "--log-stderr"
+      ],
+      "description": "Persistence, Git, and other essential tools for everyday project management, writing, and coding."
+    }
+  }
+}

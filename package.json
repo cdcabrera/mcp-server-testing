@@ -1,0 +1,62 @@
+{
+  "name": "@cdcabrera/mcp-server",
+  "version": "0.1.0",
+  "description": "A testing MCP server featuring persistence, Git, and other essential tools for everyday project management, writing, and coding.",
+  "author": "cdcabrera",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cdcabrera/mcp-server.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "sqlite",
+    "git",
+    "filesystem",
+    "tools",
+    "node",
+    "npm",
+    "podman",
+    "project",
+    "management",
+    "coding",
+    "writing",
+    "search"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "container:build": "bash ./scripts/container.build.sh",
+    "container:start": "bash ./scripts/container.run.sh",
+    "start": "node --experimental-sqlite dist/index.js",
+    "start:dev": "tsx src/index.ts",
+    "test": "npm run build && tsx tests/e2e.ts && tsx tests/initialization.e2e.ts && tsx tests/instructions_e2e.ts && tsx tests/persistent_cache_e2e.ts && tsx tests/node_e2e.ts && tsx tests/project_e2e.ts && tsx tests/migration_e2e.ts && tsx tests/comprehensive_tools_e2e.ts && tsx tests/search_caching_e2e.ts && tsx tests/error_handling_e2e.ts && tsx tests/security_e2e.ts && tsx tests/timeout_e2e.ts && tsx tests/podman_e2e.ts && tsx tests/async_tools_e2e.ts && tsx tests/job_cleanup_e2e.ts && tsx tests/search_optimization_e2e.ts && tsx tests/prompts_e2e.ts && tsx tests/node_code_e2e.ts && tsx tests/job_management_e2e.ts && tsx tests/podman_async_e2e.ts",
+    "test:types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "25.6.0",
+    "typescript": "5.9.3",
+    "tsx": "4.21.0"
+  }
+}
